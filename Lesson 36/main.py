@@ -4,7 +4,6 @@ import logging
 import os
 import re
 
-# Настройка логирования
 logging.basicConfig(
     filename="app_log.txt",
     level=logging.INFO,
@@ -32,17 +31,17 @@ def load_tasks(filename="tasks.txt"):
         logging.warning(f"Файл {filename} пуст.")
         return None
 
-    tasks = {}
+    tasks ={}
     # Ищем время
     pattern = re.compile(r"\b([01]?\d|2[0-3]):([0-5]\d)\b")
 
     for line in lines:
-        match = pattern.search(line)
+        match=pattern.search(line)
         if match:
             task_time = f"{int(match.group(1)):02d}:{match.group(2)}"
             # Убираем лишнее
             description = line.replace(match.group(0), "").strip(" -")
-            tasks[(task_time, description)] = task_time
+            tasks[(task_time, description)]=task_time
 
     return tasks
 
@@ -94,13 +93,13 @@ async def watch_file(filename, active_tasks, done_tasks):
                 active_tasks.pop(task, None)
                 done_tasks.discard(task)
 
-            last_tasks = current_tasks
+            last_tasks=current_tasks
 
 async def main():
     logging.info("Запуск программы.")
-    filename = "tasks.txt"
+    filename ="tasks.txt"
 
-    active_tasks = load_tasks(filename)
+    active_tasks= load_tasks(filename)
 
     if not active_tasks:
         print("Нет задач для обработки. Программа завершает работу.")
@@ -120,8 +119,5 @@ async def main():
         watch_file(filename, active_tasks, done_tasks),
     )
 
-if __name__ == "__main__":
-    try:
-        asyncio.run(main())
-    except KeyboardInterrupt:
-        logging.info("Программа остановлена.")
+if __name__=="__main__":
+    asyncio.run(main())
